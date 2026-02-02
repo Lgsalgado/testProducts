@@ -1,0 +1,32 @@
+<div class="dashboard-container">
+  <h1>Panel de Control</h1>
+  <div class="cards-wrapper">
+    <p-card header="Productos" subheader="Gestión de Inventario" [style]="{ width: '300px', margin: '1rem' }">
+      <ng-template pTemplate="header">
+        <div class="card-icon-container">
+            <i class="pi pi-list" style="font-size: 4rem; color: var(--primary-color)"></i>
+        </div>
+      </ng-template>
+      <p>
+        Ver, agregar, editar y eliminar productos en tu inventario.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button label="Ir a Productos" icon="pi pi-arrow-right" (onClick)="goToProducts()"></p-button>
+      </ng-template>
+    </p-card>
+
+    <p-card header="Facturas" subheader="Crear Nueva Factura" [style]="{ width: '300px', margin: '1rem' }">
+      <ng-template pTemplate="header">
+        <div class="card-icon-container">
+            <i class="pi pi-file" style="font-size: 4rem; color: var(--primary-color)"></i>
+        </div>
+      </ng-template>
+      <p>
+        Crear nuevas facturas para clientes y actualizar stock.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button label="Crear Factura" icon="pi pi-plus" severity="secondary" (onClick)="goToCreateInvoice()"></p-button>
+      </ng-template>
+    </p-card>
+  </div>
+</div>

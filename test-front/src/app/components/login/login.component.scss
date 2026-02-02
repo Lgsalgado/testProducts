@@ -1,0 +1,25 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.block {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 1rem;
+}

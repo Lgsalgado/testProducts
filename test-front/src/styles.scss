@@ -1,0 +1,32 @@
+body {
+    margin: 0;
+    font-family: var(--font-family);
+}
+
+@media print {
+    p-menubar,
+    .p-menubar,
+    button,
+    p-button,
+    .p-button,
+    p-toast,
+    .p-toast {
+        display: none !important;
+    }
+
+    .card-container {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .invoice-card {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .p-datatable-gridlines .p-datatable-tbody > tr > td {
+        border: 1px solid #000 !important;
+    }
+}

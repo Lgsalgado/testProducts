@@ -1,0 +1,18 @@
+<div class="login-container">
+  <p-card header="Iniciar Sesión" [style]="{ width: '360px' }">
+    <div class="field">
+      <label for="username" class="block">Usuario</label>
+      <input id="username" type="text" pInputText [(ngModel)]="username" class="w-full" />
+    </div>
+    <div class="field">
+      <label for="password" class="block">Contraseña</label>
+      <input id="password" type="password" pInputText [(ngModel)]="password" class="w-full" />
+    </div>
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+    <ng-template pTemplate="footer">
+      <p-button label="Ingresar" icon="pi pi-user" (onClick)="login()" styleClass="w-full"></p-button>
+    </ng-template>
+  </p-card>
+</div>

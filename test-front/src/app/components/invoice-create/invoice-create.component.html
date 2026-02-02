@@ -1,0 +1,75 @@
+<div class="card-container">
+  <p-toast></p-toast>
+  <p-card header="Crear Factura" styleClass="invoice-card">
+    <form [formGroup]="invoiceForm">
+      <div class="field">
+        <label for="customer" class="block font-bold mb-2">Nombre del Cliente</label>
+        <input id="customer" type="text" pInputText formControlName="customer" class="w-full" placeholder="Ingrese el nombre del cliente" />
+        <small class="p-error block mt-1" *ngIf="invoiceForm.get('customer')?.invalid && invoiceForm.get('customer')?.touched">El nombre es requerido.</small>
+      </div>
+
+      <div class="field mt-4">
+        <div class="flex justify-content-between align-items-center mb-2">
+            <label class="block font-bold">Ítems de la Factura</label>
+            <p-button label="Agregar Ítem" icon="pi pi-plus" (onClick)="addItem()" size="small" [outlined]="true"></p-button>
+        </div>
+
+        <div class="table-responsive" formArrayName="items">
+            <p-table [value]="items.controls" styleClass="p-datatable-sm p-datatable-gridlines">
+            <ng-template pTemplate="header">
+                <tr>
+                <th style="min-width: 200px">Producto</th>
+                <th style="width: 120px">Precio Unit.</th>
+                <th style="width: 120px">Cantidad</th>
+                <th style="width: 120px">Subtotal</th>
+                <th style="width: 80px" class="text-center">Acción</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item let-i="rowIndex">
+                <tr [formGroupName]="i">
+                <td>
+                    <p-dropdown [options]="products" formControlName="product" optionLabel="name" placeholder="Seleccionar" [style]="{'width':'100%'}" appendTo="body" [filter]="true" filterBy="name"></p-dropdown>
+                </td>
+                <td>
+                    {{ item.get('product')?.value?.price | currency:'USD' }}
+                </td>
+                <td>
+                    <p-inputNumber formControlName="quantity" [min]="1" [showButtons]="true" buttonLayout="horizontal" inputStyleClass="w-full text-center" [style]="{'width':'100%'}">
+                        <ng-template pTemplate="incrementbuttonicon">
+                            <span class="pi pi-plus"></span>
+                        </ng-template>
+                        <ng-template pTemplate="decrementbuttonicon">
+                            <span class="pi pi-minus"></span>
+                        </ng-template>
+                    </p-inputNumber>
+                </td>
+                <td class="font-bold">
+                    {{ (item.get('product')?.value?.price * item.get('quantity')?.value) | currency:'USD' }}
+                </td>
+                <td class="text-center">
+                    <p-button icon="pi pi-trash" (onClick)="removeItem(i)" styleClass="p-button-danger p-button-text p-button-rounded"></p-button>
+                </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="5" class="text-center p-4">No hay ítems agregados.</td>
+                </tr>
+            </ng-template>
+            </p-table>
+        </div>
+      </div>
+
+      <div class="flex justify-content-end mt-4 pt-3 border-top-1 surface-border">
+          <div class="text-xl font-bold">
+              Total: <span class="text-primary">{{ totalAmount | currency:'USD' }}</span>
+          </div>
+      </div>
+
+      <div class="flex justify-content-end gap-2 mt-4">
+          <p-button label="Imprimir" icon="pi pi-print" (onClick)="printInvoice()" severity="secondary" [outlined]="true"></p-button>
+          <p-button label="Generar Factura" icon="pi pi-check" (onClick)="createInvoice()" [loading]="loading" [disabled]="invoiceForm.invalid || items.length === 0"></p-button>
+      </div>
+    </form>
+  </p-card>
+</div>

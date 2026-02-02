@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "ppm",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

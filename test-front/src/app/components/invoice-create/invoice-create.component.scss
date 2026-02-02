@@ -1,0 +1,90 @@
+.card-container {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+
+    @media (min-width: 768px) {
+        padding: 2rem;
+    }
+}
+
+:host ::ng-deep .invoice-card {
+    width: 100%;
+    max-width: 900px;
+
+    .p-card-body {
+        padding: 1.5rem;
+    }
+}
+
+.field {
+    margin-bottom: 1.5rem;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.text-xl {
+    font-size: 1.25rem;
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+.mt-4 { margin-top: 1.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.pt-3 { padding-top: 1rem; }
+.gap-2 { gap: 0.5rem; }
+
+.flex {
+    display: flex;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.justify-content-end {
+    justify-content: flex-end;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.border-top-1 {
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 640px) {
+    :host ::ng-deep .p-datatable .p-datatable-thead > tr > th,
+    :host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    :host ::ng-deep .p-button.p-button-icon-only {
+        width: 2rem;
+        height: 2rem;
+    }
+}
